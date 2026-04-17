@@ -1,0 +1,38 @@
+# Virtual environment
+.venv/
+
+# MLflow tracking store
+mlruns/
+
+# Data directories
+data/raw/
+data/processed/
+
+# Generated outputs
+outputs/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+
+# Model artifacts
+*.pkl
+*.joblib
+*.bin
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

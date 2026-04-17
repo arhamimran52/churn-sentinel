@@ -1,0 +1,44 @@
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  test_size: 0.15
+  val_size: 0.15
+  random_seed: 42
+
+features:
+  numerical:
+    - tenure
+    - MonthlyCharges
+    - TotalCharges
+    - SeniorCitizen
+  categorical:
+    - gender
+    - Partner
+    - Dependents
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+  target: Churn
+
+train:
+  n_trials: 50
+  cv_folds: 5
+  pruning_warmup_steps: 2
+  optuna_direction: maximize
+  metric: roc_auc
+
+mlflow:
+  experiment_name: churn-sentinel
+  model_name: churn-lgbm-calibrated
+
+output:
+  dir: outputs
